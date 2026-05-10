@@ -1,0 +1,495 @@
+\documentclass[12pt,letterpaper,twoside]{report}
+
+% =========================================================
+% PAQUETES BÁSICOS
+% =========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[main=spanish,english]{babel}
+
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{newtxtext,newtxmath}
+
+% =========================================================
+% CONFIGURACIÓN DE PÁGINA
+% =========================================================
+\geometry{
+    left=3cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm,
+    headheight=16pt,
+    headsep=0.6cm
+}
+
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\raggedbottom
+
+% =========================================================
+% HIPERVÍNCULOS
+% =========================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    citecolor=black,
+    pdfauthor={Nombre completo del Autor},
+    pdftitle={Título del Trabajo de Grado}
+}
+
+\urlstyle{same}
+
+% =========================================================
+% CONFIGURACIÓN DE TÍTULOS
+% =========================================================
+\titleformat{\chapter}[hang]
+    {\normalfont\bfseries\Large}
+    {\thechapter.}
+    {0.5em}
+    {}
+
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+
+\titleformat{\section}
+    {\normalfont\bfseries\large}
+    {\thesection}
+    {0.5em}
+    {}
+
+\titleformat{\subsection}
+    {\normalfont\bfseries\normalsize}
+    {\thesubsection}
+    {0.5em}
+    {}
+
+\titleformat{\subsubsection}
+    {\normalfont\bfseries\normalsize}
+    {\thesubsubsection}
+    {0.5em}
+    {}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% =========================================================
+% CONFIGURACIÓN DEL ÍNDICE
+% =========================================================
+\renewcommand{\contentsname}{Contenido}
+\renewcommand{\cftchapfont}{\normalfont\bfseries}
+\renewcommand{\cftchappagefont}{\normalfont\bfseries}
+\setlength{\cftbeforechapskip}{6pt}
+\setlength{\cftbeforesecskip}{2pt}
+
+% =========================================================
+% DATOS DEL DOCUMENTO
+% Cambia únicamente esta parte
+% =========================================================
+\newcommand{\tipoDocumento}{Propuesta para Trabajo de Grado}
+\newcommand{\tituloTG}{Título del Trabajo de Grado}
+\newcommand{\autorTG}{Nombre completo del Autor}
+\newcommand{\directorTG}{Nombre completo del director del TG}
+\newcommand{\juradoUno}{<Nombres y Apellidos Completos del Jurado >}
+\newcommand{\juradoDos}{<Nombres y Apellidos Completos del Jurado >}
+\newcommand{\grupoInvestigacion}{<Nombre Grupo Investigación (Istar, Takina, SIDRe)>}
+\newcommand{\mesTG}{<Mes>}
+\newcommand{\anioTG}{<año>}
+
+% =========================================================
+% HEADERS INTERCALADOS
+% Página impar: Pontificia Universidad Javeriana / Memoria
+% Página par: Maestría / Grupo de Investigación
+% =========================================================
+\fancypagestyle{headersIntercalados}{
+    \fancyhf{}
+
+    % Páginas impares
+    \fancyhead[LO]{\small\textbf{Pontificia Universidad Javeriana}}
+    \fancyhead[RO]{\small Memoria de Trabajo de Grado}
+
+    % Páginas pares
+    \fancyhead[LE]{\small Maestría en Ing. de Sistemas y Computación}
+    \fancyhead[RE]{\small \grupoInvestigacion}
+
+    \fancyfoot[C]{\small Página \thepage}
+
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\fancypagestyle{sinHeader}{
+    \fancyhf{}
+    \fancyfoot[C]{\small Página \thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+
+    % Páginas impares
+    \fancyhead[LO]{\small\textbf{Pontificia Universidad Javeriana}}
+    \fancyhead[RO]{\small Memoria de Trabajo de Grado}
+
+    % Páginas pares
+    \fancyhead[LE]{\small Maestría en Ing. de Sistemas y Computación}
+    \fancyhead[RE]{\small \grupoInvestigacion}
+
+    \fancyfoot[C]{\small Página \thepage}
+
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% =========================================================
+% COMANDO PARA TÍTULOS SIN NUMERACIÓN
+% =========================================================
+\newcommand{\capituloSinNumero}[1]{
+    \chapter*{#1}
+    \addcontentsline{toc}{chapter}{#1}
+}
+
+% =========================================================
+% INICIO DEL DOCUMENTO
+% =========================================================
+\begin{document}
+
+% =========================================================
+% PORTADA 1
+% Sin header
+% =========================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+
+    \vspace*{1.8cm}
+
+    {\Large \tituloTG\par}
+
+    \vspace{2.0cm}
+
+    \includegraphics[
+        width=0.40\textwidth,
+        trim=280 145 280 20,
+        clip
+    ]{{logo javeriana.png}}
+
+    \vspace{2.0cm}
+
+    {\Large Autor\par}
+
+    \vspace{0.4cm}
+
+    {\large \autorTG\par}
+
+    \vfill
+
+    {\large \textbf{PONTIFICIA UNIVERSIDAD JAVERIANA}\par}
+    {\large \textbf{FACULTAD DE INGENIERÍA}\par}
+    {\large \textbf{MAESTRÍA EN INGENIERÍA DE SISTEMAS Y COMPUTACIÓN}\par}
+    {\large \textbf{BOGOTÁ, D.C.}\par}
+    {\large \textbf{\anioTG}\par}
+
+\end{titlepage}
+
+% =========================================================
+% PORTADA 2 / PÁGINA FORMAL
+% Desde aquí empiezan los headers intercalados
+% =========================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{headersIntercalados}
+
+\begin{titlepage}
+\thispagestyle{plain}
+\begingroup
+\setstretch{1.05}
+\centering
+
+\vspace*{0.7cm}
+
+{\Large \tituloTG\par}
+
+\vspace{1.4cm}
+
+{\large \textbf{Autor:}\par}
+\vspace{0.25cm}
+{\large \autorTG\par}
+
+\vspace{1.4cm}
+
+{\large \textbf{MEMORIA DEL TRABAJO DE GRADO REALIZADO PARA}\par}
+\vspace{0.15cm}
+{\large \textbf{CUMPLIR UNO DE LOS REQUISITOS PARA OPTAR AL TÍTULO DE}\par}
+
+\vspace{0.55cm}
+
+{\large \textbf{MAGÍSTER EN INGENIERÍA DE SISTEMAS Y COMPUTACIÓN}\par}
+
+\vspace{1.1cm}
+
+{\large \textbf{Director/a}\par}
+\vspace{0.25cm}
+{\large \directorTG\par}
+
+\vspace{0.8cm}
+
+{\large \textbf{Comité de Evaluación del Trabajo de Grado}\par}
+\vspace{0.25cm}
+{\large \juradoUno\par}
+\vspace{0.12cm}
+{\large \juradoDos\par}
+
+\vfill
+
+{\large \textbf{PONTIFICIA UNIVERSIDAD JAVERIANA}\par}
+{\large \textbf{FACULTAD DE INGENIERÍA}\par}
+{\large \textbf{MAESTRÍA EN INGENIERÍA DE SISTEMAS Y COMPUTACIÓN}\par}
+{\large \textbf{BOGOTÁ, D.C.}\par}
+{\large \mesTG,\anioTG\par}
+
+\endgroup
+\end{titlepage}
+
+% =========================================================
+% PÁGINA INSTITUCIONAL
+% =========================================================
+\clearpage
+\thispagestyle{plain}
+
+\begin{center}
+    \textbf{PONTIFICIA UNIVERSIDAD JAVERIANA}\\
+    \textbf{FACULTAD DE INGENIERÍA}\\
+    \textbf{MAESTRÍA EN INGENIERÍA DE SISTEMAS Y COMPUTACIÓN}
+\end{center}
+
+\vspace{2.5cm}
+
+\noindent \textbf{Rector Magnífico}\\
+Luis Fernando Múnera Congote, S.J.
+
+\vspace{0.8cm}
+
+\noindent \textbf{Decano Facultad de Ingeniería}\\
+Ing. Diego Alejandro Patiño Guevara, Ph.D.
+
+\vspace{0.8cm}
+
+\noindent \textbf{Directora Maestría en Ingeniería de Sistemas y Computación}\\
+Ing. Mariela Josefina Curiel Huérfano, Ph.D.
+
+\vspace{0.8cm}
+
+\noindent \textbf{Director Departamento de Ingeniería de Sistemas}\\
+Ing. César Julio Bustacara Medina, Ph.D.
+
+% =========================================================
+% ARTÍCULO 23
+% =========================================================
+\clearpage
+\thispagestyle{plain}
+
+\vspace*{1cm}
+
+\noindent \textbf{Artículo 23 de la Resolución No. 1 de Junio de 1946}
+
+\vspace{0.5cm}
+
+\noindent
+\textit{“La Universidad no se hace responsable de los conceptos emitidos por sus alumnos en sus proyectos de grado. Sólo velará porque no se publique nada contrario al dogma y la moral católica y porque no contengan ataques o polémicas puramente personales. Antes bien, que se vean en ellos el anhelo de buscar la verdad y la Justicia”.}
+
+\clearpage
+
+% =========================================================
+% AGRADECIMIENTOS
+% =========================================================
+\capituloSinNumero{AGRADECIMIENTOS}
+
+Escribir un mensaje en caso de que sienta agradecimiento por alguien que lo haya apoyado en el desarrollo del Trabajo de Grado. Su familia, su pareja, sus amigos, su director, sus profesores, etc.
+
+\newpage
+
+% =========================================================
+% TABLA DE CONTENIDO
+% =========================================================
+\tableofcontents
+
+\newpage
+
+% =========================================================
+% ABSTRACT
+% =========================================================
+\capituloSinNumero{ABSTRACT}
+
+\selectlanguage{english}
+
+Write a paragraph in English in which a reader could understand what the problem was and what you have done to resolve it. Maximum 100 words.
+
+You can support this activity by reading the information that you can find in the following hyperlinks:
+
+\noindent \url{http://www.galaxygoo.org/resources/abstract_writing.html}
+
+\noindent \url{http://www.lightbluetouchpaper.org/2007/03/14/how-not-to-write-an-abstract/}
+
+\selectlanguage{spanish}
+
+\newpage
+
+% =========================================================
+% RESUMEN
+% =========================================================
+\capituloSinNumero{RESUMEN}
+
+Escriba un párrafo en el cual un lector pueda entender cuál fue el problema y qué se hizo para resolverlo. Máximo 100 palabras. Usted puede utilizar la información contenida en los siguientes enlaces para escribir un buen abstract o resumen:
+
+\noindent \url{http://www.galaxygoo.org/resources/abstract_writing.html}
+
+\noindent \url{http://www.lightbluetouchpaper.org/2007/03/14/how-not-to-write-an-abstract/}
+
+\newpage
+
+% =========================================================
+% RESUMEN EJECUTIVO
+% =========================================================
+\capituloSinNumero{RESUMEN EJECUTIVO}
+
+Describa brevemente la problemática, diga lo que se hizo y presente los resultados y conclusiones principales que se obtuvieron con su realización. Mínimo 1000 palabras, máximo 1200.
+
+\newpage
+
+% =========================================================
+% INTRODUCCIÓN
+% =========================================================
+\capituloSinNumero{Introducción}
+
+La introducción es una guía para el lector en donde se presenta, además de una motivación y la puesta en valor de la contribución del proyecto, la estructura general que encontrará en el documento.
+
+A partir de esta sección se incluye la introducción en el conteo total de páginas del documento de memoria.
+
+\newpage
+
+% =========================================================
+% 1. DESCRIPCIÓN GENERAL
+% =========================================================
+\chapter{Descripción general}
+
+\section{Oportunidad y problemática}
+
+Describa la oportunidad identificada, el problema que se desea resolver, el contexto en el que aparece y la relevancia del trabajo de grado.
+
+\newpage
+
+% =========================================================
+% 2. DESCRIPCIÓN DEL PROYECTO
+% =========================================================
+\chapter{Descripción del proyecto}
+
+\section{Objetivo general}
+
+Escriba aquí el objetivo general del proyecto.
+
+\section{Objetivos específicos}
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item Escriba aquí el primer objetivo específico.
+    \item Escriba aquí el segundo objetivo específico.
+    \item Escriba aquí el tercer objetivo específico.
+\end{itemize}
+
+\section{Metodología y fases de desarrollo}
+
+Describa la metodología que se seguirá para desarrollar el trabajo de grado, así como las fases principales del proyecto.
+
+\newpage
+
+% =========================================================
+% 3. MARCO TEÓRICO
+% =========================================================
+\chapter{Marco teórico y trabajos relacionados}
+
+En esta sección se presentan los conceptos, teorías, tecnologías, metodologías y trabajos previos relacionados con el desarrollo del proyecto.
+
+\newpage
+
+% =========================================================
+% 4. IMPLEMENTACIÓN
+% =========================================================
+\chapter{Implementación de la solución}
+
+Describa el proceso de implementación de la solución propuesta, incluyendo diseño, arquitectura, herramientas, tecnologías, componentes desarrollados y decisiones técnicas relevantes.
+
+\section{Título Uno}
+
+Texto compuesto por párrafos formados por frases bien estructuradas. Evite párrafos muy largos o llenos de conectores de alargue.
+
+\subsection{Subtítulo Uno}
+
+Texto compuesto por párrafos formados por frases bien estructuradas. Evite párrafos muy largos o llenos de conectores de alargue.
+
+\subsection{Subtítulo Dos}
+
+Texto compuesto por párrafos formados por frases bien estructuradas. Evite párrafos muy largos o llenos de conectores de alargue.
+
+\newpage
+
+% =========================================================
+% 5. RESULTADOS
+% =========================================================
+\chapter{Resultados}
+
+Siempre incluir un párrafo que permita relacionar el capítulo con los otros y que ilustre al lector sobre el hilo conductor interno del capítulo.
+
+Describa los resultados obtenidos durante el desarrollo del trabajo de grado, relacionándolos con los objetivos planteados y con la solución implementada.
+
+\newpage
+
+% =========================================================
+% 6. CONCLUSIONES Y TRABAJOS FUTUROS
+% =========================================================
+\chapter{Conclusiones y trabajos futuros}
+
+Siempre incluir un párrafo que permita relacionar el capítulo con los otros y que ilustre al lector sobre el hilo conductor interno del capítulo.
+
+Aquí se deben presentar las principales conclusiones del proyecto, los resultados obtenidos y posibles líneas de trabajo futuro.
+
+\newpage
+
+% =========================================================
+% REFERENCIAS
+% =========================================================
+\capituloSinNumero{Referencias}
+
+\begin{thebibliography}{33}
+
+\bibitem{ref1}
+Autor, A. (Año). \textit{Título de la referencia}. Editorial o fuente.
+
+\bibitem{ref2}
+Autor, B. (Año). \textit{Título de la referencia}. Editorial o fuente.
+
+\bibitem{ref3}
+Autor, C. (Año). \textit{Título de la referencia}. Editorial o fuente.
+
+\bibitem{ref4}
+Autor, D. (Año). \textit{Título de la referencia}. Editorial o fuente.
+
+\bibitem{ref5}
+Autor, E. (Año). \textit{Título de la referencia}. Editorial o fuente.
+
+\end{thebibliography}
+
+\end{document}
